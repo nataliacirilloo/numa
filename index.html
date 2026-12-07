@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NUMA · Una misma actividad, distintas formas de aprender</title>
+  <meta name="description" content="NUMA es la idea de negocio de Natalia Cirillo para Planificación Estratégica (UAI): una aplicación para que el docente cargue una actividad y obtenga versiones accesibles para cada alumno.">
+  <meta name="theme-color" content="#ECE5FC">
+  <meta property="og:title" content="NUMA · Una misma actividad, distintas formas de aprender">
+  <meta property="og:description" content="Proyecto de Planificación Estratégica de Natalia Cirillo (UAI).">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo_icono.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Íconos (trazo simple, se usan con <use href="#i-...">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10 3l1.8 4.7L16.5 9.5l-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5a5 5 0 0 1 4 5"/></symbol>
+      <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14.5 10h3.5M14.5 14h3.5"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+      <symbol id="i-steps" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5l1.5-1v4.5M3.8 14.5c.4-1 2.4-1 2.4.4 0 1.1-2.4 1.6-2.4 3.1h2.6"/></symbol>
+      <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-school" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2.3 8 2.3 11 0v-4.5M21.5 9.5v5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="numa, volver al inicio">
+        <img src="assets/logo_icono.png" alt="" width="40" height="34">
+        <span class="wordmark">numa</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span class="visually-hidden">Abrir menú</span>
+      </button>
+      <nav class="site-nav" id="menu-principal" aria-label="Secciones de la página">
+        <ul>
+          <li><a href="#inicio">Video</a></li>
+          <li><a href="#que-es">¿Qué es NUMA?</a></li>
+          <li><a href="#mision-vision">Misión y visión</a></li>
+          <li><a href="#informacion">Información</a></li>
+          <li><a href="#informe">Informe final</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- 1. HERO + VIDEO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="deco deco-hero" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="chip chip-lila">Planificación Estratégica · UAI</p>
+          <h1 id="hero-titulo">Una misma actividad, distintas formas de aprender</h1>
+          <p class="lead">NUMA es la idea de negocio que desarrollé para Planificación Estratégica. Es una aplicación para que el docente cargue una actividad una sola vez y reciba una versión adaptada para cada alumno que lo necesite. Antes de que llegue al aula, el docente la revisa y la aprueba.</p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="#que-es">Conocer NUMA</a>
+            <a class="btn btn-ghost" href="#informe">Leer el informe</a>
+          </div>
+        </div>
+
+        <div class="hero-video">
+          <div class="video-frame" id="video-frame">
+            <!-- Mientras no haya video, se ve este marcador. El ID se configura en js/main.js (YOUTUBE_ID). -->
+            <div class="video-placeholder" id="video-placeholder">
+              <span class="play-badge" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+              <p class="video-placeholder-title">El video de NUMA se publica muy pronto</p>
+              <p class="video-placeholder-text">Acá va a estar la presentación del proyecto.</p>
+            </div>
+          </div>
+          <div class="video-bar">
+            <p class="video-caption">Presentación de NUMA en video</p>
+            <a class="btn btn-primary btn-small is-disabled" id="youtube-link" href="#inicio" aria-disabled="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+              <span id="youtube-link-text">Ver en YouTube (pronto)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ¿QUÉ ES NUMA? -->
+    <section class="section" id="que-es" aria-labelledby="que-es-titulo">
+      <div class="container">
+        <p class="chip chip-rosa">¿Qué es NUMA?</p>
+        <h2 id="que-es-titulo">El docente carga una actividad. NUMA la adapta a cada alumno.</h2>
+        <div class="two-col-text">
+          <p>Muchas actividades escolares se piensan en un solo formato: un texto largo, una consigna compleja, una respuesta que tiene que ser escrita. Para buena parte del curso eso funciona, pero para algunos alumnos se vuelve una barrera, y a veces terminan haciendo una actividad separada de la de sus compañeros.</p>
+          <p>Con NUMA quiero separar dos cosas que en el aula suelen ir juntas: lo que se quiere enseñar y la forma en que se presenta. El objetivo es el mismo para todo el curso. Lo que cambia es el camino que recorre cada alumno para llegar a él.</p>
+        </div>
+
+        <ol class="flow" aria-label="Cómo funciona NUMA, en cuatro pasos">
+          <li class="flow-step">
+            <span class="flow-icon bg-lila" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+            <h3>1. Carga</h3>
+            <p>Una sola consigna para todo el curso</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-icon bg-rosa" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+            <h3>2. Adapta</h3>
+            <p>Una versión según el perfil de cada alumno</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-icon bg-naranja" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+            <h3>3. Aprueba</h3>
+            <p>Nada llega al alumno sin el docente</p>
+          </li>
+          <li class="flow-step">
+            <span class="flow-icon bg-verde" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+            <h3>4. Aprenden</h3>
+            <p>Todos hacen la misma actividad</p>
+          </li>
+        </ol>
+
+        <h3 class="subhead">Funcionalidades clave</h3>
+        <ul class="feature-grid">
+          <li class="card tint-lila">
+            <span class="card-icon bg-lila" aria-hidden="true"><svg class="icon"><use href="#i-idcard"/></svg></span>
+            <h4>Perfiles de accesibilidad, sin diagnósticos</h4>
+            <p>Los arma la escuela, con el equipo de orientación y la familia. Indican solo lo que el alumno necesita para acceder a la actividad, como lectura en voz alta o consignas en pasos. Nunca diagnósticos ni historia clínica.</p>
+          </li>
+          <li class="card tint-rosa">
+            <span class="card-icon bg-rosa" aria-hidden="true"><svg class="icon"><use href="#i-image"/></svg></span>
+            <h4>Una versión por alumno, con pictogramas</h4>
+            <p>A partir de la misma consigna, NUMA propone la versión que cada alumno necesita, con apoyo visual o pictográfico cuando hace falta.</p>
+          </li>
+          <li class="card tint-naranja">
+            <span class="card-icon bg-naranja" aria-hidden="true"><svg class="icon"><use href="#i-volume"/></svg></span>
+            <h4>Lectura en voz alta</h4>
+            <p>La consigna también se puede escuchar, pensada para el español que se habla acá.</p>
+          </li>
+          <li class="card tint-verde">
+            <span class="card-icon bg-verde" aria-hidden="true"><svg class="icon"><use href="#i-steps"/></svg></span>
+            <h4>Paso a paso</h4>
+            <p>Consignas simplificadas y divididas en pasos cortos.</p>
+          </li>
+          <li class="card tint-lila">
+            <span class="card-icon bg-lila" aria-hidden="true"><svg class="icon"><use href="#i-contrast"/></svg></span>
+            <h4>Letra grande o alto contraste</h4>
+            <p>Para quienes leen mejor con otro tamaño de letra o con más contraste.</p>
+          </li>
+          <li class="card tint-verde card-wide">
+            <span class="card-icon bg-verde" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+            <h4>Aprobación docente obligatoria</h4>
+            <p>Ninguna versión llega al alumno sin que el docente la revise, la edite o la apruebe. No existe el envío automático.</p>
+          </li>
+          <li class="card tint-rosa">
+            <span class="card-icon bg-rosa" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
+            <h4>Seguimiento del progreso</h4>
+            <p>Muestra las entregas y el avance de cada alumno con perfil, y avisa cuando alguno acumula entregas pendientes.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. MISIÓN Y VISIÓN -->
+    <section class="section section-lila" id="mision-vision" aria-labelledby="mv-titulo">
+      <div class="deco deco-mv" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container">
+        <h2 id="mv-titulo" class="visually-hidden">Misión y visión</h2>
+
+        <article class="statement">
+          <p class="chip chip-white">Misión</p>
+          <blockquote>
+            <p>Ofrecer a las instituciones educativas una herramienta que permita a cualquier docente transformar una única actividad en distintas versiones accesibles, sin necesidad de conocimientos técnicos especializados, para que cada alumno pueda participar del mismo objetivo pedagógico que sus compañeros.</p>
+          </blockquote>
+          <ul class="pill-row" aria-label="Ideas centrales de la misión">
+            <li class="pill"><span class="dot bg-rosa" aria-hidden="true"></span>Cualquier docente</li>
+            <li class="pill"><span class="dot bg-naranja" aria-hidden="true"></span>Una sola actividad</li>
+            <li class="pill"><span class="dot bg-verde" aria-hidden="true"></span>El mismo objetivo</li>
+          </ul>
+        </article>
+
+        <article class="statement statement-vision">
+          <p class="chip chip-verde">Visión</p>
+          <blockquote>
+            <p>Ser la plataforma de referencia en América Latina para la adaptación inteligente de materiales escolares, de forma que ningún alumno reciba una actividad separada de la de sus compañeros por una barrera de formato que la tecnología puede resolver.</p>
+          </blockquote>
+          <ol class="timeline" aria-label="Hoja de ruta">
+            <li><span class="t-dot bg-rosa" aria-hidden="true"></span><strong>AMBA</strong><span>Meses 0 a 18</span></li>
+            <li><span class="t-dot bg-lila" aria-hidden="true"></span><strong>Argentina</strong><span>Meses 18 a 36</span></li>
+            <li><span class="t-dot bg-verde" aria-hidden="true"></span><strong>América Latina</strong><span>Años 3 a 5</span></li>
+          </ol>
+        </article>
+
+        <h3 class="subhead">Tres principios que guían a NUMA</h3>
+        <ul class="principles">
+          <li class="card card-white">
+            <span class="card-icon bg-lila" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+            <h4>La IA apoya, no decide</h4>
+            <p>Nunca diagnostica ni envía nada por su cuenta. Toda versión pasa por el docente.</p>
+          </li>
+          <li class="card card-white">
+            <span class="card-icon bg-rosa" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+            <h4>Se valida con quienes la usan</h4>
+            <p>Docentes y, cuando se puede, profesionales de educación especial y familias.</p>
+          </li>
+          <li class="card card-white">
+            <span class="card-icon bg-verde" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+            <h4>Privacidad desde el diseño</h4>
+            <p>Perfiles sin diagnósticos. Los datos de los alumnos no se usan para entrenar modelos de terceros.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. INFORMACIÓN RELEVANTE -->
+    <section class="section" id="informacion" aria-labelledby="info-titulo">
+      <div class="container">
+        <p class="chip chip-naranja">Información relevante</p>
+        <h2 id="info-titulo">Lo que sostiene la propuesta</h2>
+
+        <!-- Propuesta pedagógica -->
+        <div class="info-block">
+          <div class="info-head">
+            <h3>Propuesta pedagógica</h3>
+          </div>
+          <div class="info-body">
+            <p>La propuesta se apoya en el Diseño Universal para el Aprendizaje (DUA), desarrollado por CAST. El DUA plantea ofrecer distintas formas de presentar un contenido, de participar y de responder, para que el currículo sea accesible desde el diseño y no haya que adaptarlo después, caso por caso.</p>
+            <p>NUMA busca llevar esa idea a la tarea de todos los días. Uno puede necesitar la consigna en pasos cortos, otro escucharla, otro verla con pictogramas o responder con su voz en lugar de escribir. Al final todos hacen la misma actividad, en la misma clase y junto a sus compañeros.</p>
+            <div class="note">
+              <p class="note-title">Lo que NUMA no hace</p>
+              <p>No diagnostica, no reemplaza el criterio docente ni la evaluación psicopedagógica, y no garantiza por sí sola el cumplimiento de la normativa de inclusión.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contexto e investigación -->
+        <div class="info-block">
+          <div class="info-head">
+            <h3>Por qué hace falta</h3>
+          </div>
+          <div class="info-body">
+            <div class="stat-hero">
+              <p class="stat-big"><span>52%</span><span class="arrow" aria-hidden="true">→</span><span>70%</span><span class="visually-hidden">: de 52% en 2021 a 70% en 2024</span></p>
+              <p>de los estudiantes con discapacidad asiste a escuelas comunes (2021 → 2024), según los Relevamientos Anuales del Ministerio de Educación. Pero siguen faltando personal de apoyo y materiales adaptados.</p>
+            </div>
+            <p>Para saber qué pasa en el aula hice una encuesta propia a <strong>52 docentes</strong>, la mayoría del AMBA:</p>
+            <ul class="stats">
+              <li class="stat tint-rosa"><strong class="txt-rosa">84,8%</strong><span>tiene alumnos que necesitan material adaptado</span></li>
+              <li class="stat tint-lila"><strong class="txt-lila">82,8%</strong><span>adapta sin ningún equipo de apoyo</span></li>
+              <li class="stat tint-naranja"><strong class="txt-naranja">1 a +5 h</strong><span>por semana dedicadas a adaptar materiales</span></li>
+              <li class="stat tint-verde"><strong class="txt-verde">81,8%</strong><span>probaría una versión gratuita de NUMA</span></li>
+            </ul>
+            <p>Además, el 72,7% le puso la nota máxima a la utilidad de NUMA, y las funciones más pedidas fueron el apoyo visual o con pictogramas (75,8%) y el seguimiento del progreso por alumno (66,7%). También consulté a tres equipos directivos: dos se ofrecieron como escuela piloto y el tercero quería conversarlo antes con su equipo.</p>
+            <p class="fine">La encuesta es una muestra por conveniencia: los resultados son indicativos y no se pueden generalizar a todo el sistema educativo. La valoración se hizo sobre el concepto, no sobre un producto en uso.</p>
+          </div>
+        </div>
+
+        <!-- Modelo de negocio -->
+        <div class="info-block">
+          <div class="info-head">
+            <h3>Modelo de negocio</h3>
+            <p class="info-kicker">SaaS para escuelas (B2B2C)</p>
+          </div>
+          <div class="info-body">
+            <p>NUMA se contrata como un servicio en la nube. Paga la institución y la usan sus docentes y alumnos. Las familias no pagan: cobrarles trasladaría a ellas un costo que la normativa de inclusión le asigna al sistema educativo.</p>
+            <ul class="plans">
+              <li class="card tint-lila">
+                <p class="plan-tag txt-lila">Docente</p>
+                <h4>Gratis</h4>
+                <p>Para un docente, con una cantidad acotada de alumnos y adaptaciones por mes. Es la puerta de entrada.</p>
+              </li>
+              <li class="card tint-rosa">
+                <p class="plan-tag txt-rosa">Institucional</p>
+                <h4>Suscripción por escuela</h4>
+                <p>Todos los docentes y cursos, perfiles por alumno, seguimiento, panel para la conducción y capacitación inicial.</p>
+              </li>
+              <li class="card tint-verde">
+                <p class="plan-tag txt-verde">Redes y sector público</p>
+                <h4>Escala</h4>
+                <p>Varias sedes, redes de escuelas y acuerdos con ministerios de educación.</p>
+              </li>
+            </ul>
+            <p class="fine">Los precios todavía no están definidos: antes quiero ampliar la investigación con directivos.</p>
+          </div>
+        </div>
+
+        <!-- Plan -->
+        <div class="info-block">
+          <div class="info-head">
+            <h3>Plan de implementación</h3>
+          </div>
+          <div class="info-body">
+            <ol class="phases">
+              <li class="phase tint-rosa">
+                <p class="phase-when txt-rosa">Meses 0 a 18 · AMBA</p>
+                <h4>Validación</h4>
+                <p>Producto mínimo viable, marco legal y de protección de datos, pilotos en escuelas y medición del impacto.</p>
+              </li>
+              <li class="phase tint-lila">
+                <p class="phase-when txt-lila">Meses 18 a 36 · Argentina</p>
+                <h4>Escala nacional</h4>
+                <p>Expansión comercial dentro del país, empezando por Córdoba, Santa Fe y Mendoza.</p>
+              </li>
+              <li class="phase tint-verde">
+                <p class="phase-when txt-verde">Años 3 a 5 · Región</p>
+                <h4>Escala regional</h4>
+                <p>Evaluar la llegada a otros países de habla hispana de América Latina.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Validación -->
+        <div class="info-block">
+          <div class="info-head">
+            <h3>Cómo la voy a validar</h3>
+          </div>
+          <div class="info-body">
+            <p>NUMA todavía no está en funcionamiento. Por eso no la presento como un producto terminado, sino como una propuesta que tiene que probarse en escuelas reales antes de pensar en crecer.</p>
+            <div class="pilot">
+              <div class="pilot-main">
+                <span class="card-icon bg-naranja" aria-hidden="true"><svg class="icon"><use href="#i-school"/></svg></span>
+                <h4>Plan piloto</h4>
+                <ul class="check-list">
+                  <li>Al menos tres escuelas primarias del AMBA, empezando por las que ya mostraron interés.</li>
+                  <li>Seis meses de uso en el aula.</li>
+                  <li>Sin costo para la escuela.</li>
+                  <li>Medición antes y después, con los mismos docentes y cursos y la misma pregunta de la encuesta.</li>
+                </ul>
+              </div>
+              <div class="pilot-side">
+                <span class="card-icon bg-verde" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
+                <h4>Indicadores que voy a seguir</h4>
+                <ul class="check-list">
+                  <li>Horas semanales que ahorra cada docente.</li>
+                  <li>Propuestas aprobadas sin cambios o con cambios menores.</li>
+                  <li>Docentes que aprueban al menos una adaptación por semana.</li>
+                  <li>Alumnos con perfil que reciben actividades adaptadas.</li>
+                  <li>Consentimientos de las familias y reclamos por datos.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="fine">No pienso escalar hasta validar tres cosas: el ahorro de tiempo docente, la calidad de las adaptaciones y la confianza de las familias.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INFORME FINAL -->
+    <section class="section section-soft" id="informe" aria-labelledby="informe-titulo">
+      <div class="container">
+        <p class="chip chip-lila">Informe final</p>
+        <div class="informe-head">
+          <div>
+            <h2 id="informe-titulo">El informe, capítulo por capítulo</h2>
+            <p>Podés leerlo acá mismo, sin salir de la página, o descargarlo en PDF.</p>
+          </div>
+          <a class="btn btn-primary" id="informe-download" href="informe/NUMA_Informe_Final.pdf" download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span id="informe-download-text">Descargar el informe (PDF)</span>
+          </a>
+        </div>
+        <p class="notice" role="note">Versión provisoria: el texto completo de cada capítulo se suma con la entrega final.</p>
+
+        <div class="reader">
+          <div class="reader-tabs" role="tablist" aria-label="Capítulos del informe" aria-orientation="vertical">
+            <button role="tab" id="tab-c1" aria-controls="cap-1" aria-selected="true"><span class="n">1</span>Introducción</button>
+            <button role="tab" id="tab-c2" aria-controls="cap-2" aria-selected="false" tabindex="-1"><span class="n">2</span>E-Business y E-Commerce</button>
+            <button role="tab" id="tab-c3" aria-controls="cap-3" aria-selected="false" tabindex="-1"><span class="n">3</span>Idea de negocio</button>
+            <button role="tab" id="tab-c4" aria-controls="cap-4" aria-selected="false" tabindex="-1"><span class="n">4</span>Negocio</button>
+            <button role="tab" id="tab-c5" aria-controls="cap-5" aria-selected="false" tabindex="-1"><span class="n">5</span>Análisis de contexto</button>
+            <button role="tab" id="tab-c6" aria-controls="cap-6" aria-selected="false" tabindex="-1"><span class="n">6</span>Estructura de la industria</button>
+            <button role="tab" id="tab-c7" aria-controls="cap-7" aria-selected="false" tabindex="-1"><span class="n">7</span>Análisis FODA</button>
+            <button role="tab" id="tab-c8" aria-controls="cap-8" aria-selected="false" tabindex="-1"><span class="n">8</span>Posicionamiento competitivo</button>
+            <button role="tab" id="tab-c9" aria-controls="cap-9" aria-selected="false" tabindex="-1"><span class="n">9</span>Estructura organizacional</button>
+            <button role="tab" id="tab-c10" aria-controls="cap-10" aria-selected="false" tabindex="-1"><span class="n">10</span>Agenda estratégica</button>
+            <button role="tab" id="tab-c11" aria-controls="cap-11" aria-selected="false" tabindex="-1"><span class="n">11</span>Mediciones</button>
+            <button role="tab" id="tab-c12" aria-controls="cap-12" aria-selected="false" tabindex="-1"><span class="n">12</span>Experimentación</button>
+            <button role="tab" id="tab-c13" aria-controls="cap-13" aria-selected="false" tabindex="-1"><span class="n">13</span>Reflexión final</button>
+            <button role="tab" id="tab-bib" aria-controls="cap-bib" aria-selected="false" tabindex="-1"><span class="n">B</span>Bibliografía</button>
+            <button role="tab" id="tab-anexo" aria-controls="cap-anexo" aria-selected="false" tabindex="-1"><span class="n">A</span>Anexo</button>
+          </div>
+
+          <div class="reader-panels">
+            <article class="chapter" role="tabpanel" id="cap-1" aria-labelledby="tab-c1" tabindex="0">
+              <p class="chapter-num">Capítulo 1</p>
+              <h3>Introducción</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Presento NUMA y el mercado virtual en el que se ubica: un negocio que se entrega, se actualiza y se cobra por Internet. También repaso el impacto de las tecnologías de la información en la educación.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>1.1 Mercado virtual</li><li>1.2 Impacto de las TIC</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-2" aria-labelledby="tab-c2" tabindex="0">
+              <p class="chapter-num">Capítulo 2</p>
+              <h3>E-Business y E-Commerce</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Defino e-business y e-commerce, los modelos de ingresos y el software como servicio, y a partir de eso clasifico a NUMA como un modelo B2B2C.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>2.1 Tipos de negocio electrónico</li><li>2.2 Comercio electrónico directo e indirecto</li><li>2.3 Modelos de ingresos</li><li>2.4 Software como servicio (SaaS)</li><li>2.5 NUMA como modelo B2B2C</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-3" aria-labelledby="tab-c3" tabindex="0">
+              <p class="chapter-num">Capítulo 3</p>
+              <h3>Idea de negocio</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>La propuesta, sus ventajas competitivas, el mercado objetivo y los resultados de la investigación de mercado: la encuesta a 52 docentes y el relevamiento a 3 equipos directivos.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>3.1 Resumen ejecutivo</li><li>3.2 Descripción del negocio</li><li>3.3 Descripción de la idea</li><li>3.4 Ventajas competitivas</li><li>3.5 ¿Por qué la gente lo compraría?</li><li>3.6 Tipo de e-business</li><li>3.7 Mercado objetivo</li><li>3.8 Análisis de los usuarios y clientes</li><li>3.9 Investigación de mercado</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-4" aria-labelledby="tab-c4" tabindex="0">
+              <p class="chapter-num">Capítulo 4</p>
+              <h3>Negocio</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Misión, marco temporal, prioridades, segmentos, visión, cultura organizacional y estrategia comercial de NUMA.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>4.1 Misión del negocio</li><li>4.2 Evaluación de prioridades</li><li>4.3 Determinación de los segmentos</li><li>4.4 Desafíos a partir de los cambios de la misión</li><li>4.5 Visión del negocio</li><li>4.6 Cultura organizacional</li><li>4.7 Estrategia comercial</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-5" aria-labelledby="tab-c5" tabindex="0">
+              <p class="chapter-num">Capítulo 5</p>
+              <h3>Análisis de contexto</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>El macroentorno, con un análisis PESTEL (factores políticos y legales, económicos, socioculturales, tecnológicos y ambientales), y el microentorno de la industria.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>5.1 Análisis del macroentorno</li><li>5.2 Análisis del microentorno</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-6" aria-labelledby="tab-c6" tabindex="0">
+              <p class="chapter-num">Capítulo 6</p>
+              <h3>Estructura de la industria</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Las cinco fuerzas competitivas de Porter aplicadas a la industria de tecnología educativa en la que compite NUMA.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>6.1 Cruz de Porter</li><li>6.2 Intensidad de la rivalidad</li><li>6.3 Amenaza de nuevos competidores</li><li>6.4 Amenaza de productos sustitutos</li><li>6.5 Poder de negociación de los clientes</li><li>6.6 Poder de negociación de los proveedores</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-7" aria-labelledby="tab-c7" tabindex="0">
+              <p class="chapter-num">Capítulo 7</p>
+              <h3>Análisis FODA</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Fortalezas, oportunidades, debilidades y amenazas de NUMA, la matriz de estrategias que surge de cruzarlas y sus conclusiones.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>7.1 Cuadro FODA</li><li>7.2 Análisis del cuadro FODA</li><li>7.3 Matriz de estrategias FODA</li><li>7.4 Conclusiones del análisis FODA</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-8" aria-labelledby="tab-c8" tabindex="0">
+              <p class="chapter-num">Capítulo 8</p>
+              <h3>Posicionamiento competitivo</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>El lugar que NUMA quiere ocupar frente a las alternativas disponibles, con el Modelo Delta y un mapa de posicionamiento.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>8.1 Modelo Delta</li><li>8.2 Mapa de posicionamiento</li><li>8.3 Declaración de posicionamiento</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-9" aria-labelledby="tab-c9" tabindex="0">
+              <p class="chapter-num">Capítulo 9</p>
+              <h3>Estructura organizacional</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Cómo se organiza el equipo inicial: una estructura funcional y simple, y la matriz de responsabilidades.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>9.1 Estructura del organigrama</li><li>9.2 Matriz de responsabilidades</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-10" aria-labelledby="tab-c10" tabindex="0">
+              <p class="chapter-num">Capítulo 10</p>
+              <h3>Agenda estratégica del negocio</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Los roles involucrados y los nueve impulsos estratégicos, cada uno con responsables, indicadores y fechas.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>10.1 Organigrama</li><li>10.2 Roles involucrados</li><li>10.3 Agenda estratégica</li><li>10.4 Descripción de los impulsos</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-11" aria-labelledby="tab-c11" tabindex="0">
+              <p class="chapter-num">Capítulo 11</p>
+              <h3>Mediciones agregadas y detalladas</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Los indicadores para controlar cada impulso, definidos con criterios SMART y ordenados según el Cuadro de Mando Integral, y el tablero de control.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>11.1 Criterios para definir los indicadores</li><li>11.2 Mediciones agregadas</li><li>11.3 Mediciones detalladas</li><li>11.4 Tablero de control y revisión</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-12" aria-labelledby="tab-c12" tabindex="0">
+              <p class="chapter-num">Capítulo 12</p>
+              <h3>Experimentación y retroalimentación</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Cómo se va a validar el plan: el diseño del piloto, las hipótesis, los mecanismos de retroalimentación y las decisiones al cierre.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>12.1 Diseño del piloto</li><li>12.2 Hipótesis a validar</li><li>12.3 Mecanismos de retroalimentación</li><li>12.4 Brechas entre planificación y ejecución</li><li>12.5 Decisiones al cierre del piloto</li><li>12.6 Actualización del plan</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-13" aria-labelledby="tab-c13" tabindex="0">
+              <p class="chapter-num">Capítulo 13</p>
+              <h3>Reflexión final</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>La síntesis de los hallazgos, las limitaciones del trabajo y mi recomendación sobre cómo seguir.</p>
+              <p class="chapter-toc-title">En este capítulo</p>
+              <ul class="chapter-toc"><li>13.1 Síntesis de los principales hallazgos</li><li>13.2 Limitaciones del trabajo</li><li>13.3 Recomendación</li></ul>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-bib" aria-labelledby="tab-bib" tabindex="0">
+              <p class="chapter-num">Cierre</p>
+              <h3>Bibliografía</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Las fuentes citadas a lo largo del informe.</p>
+            </article>
+
+            <article class="chapter" role="tabpanel" id="cap-anexo" aria-labelledby="tab-anexo" tabindex="0">
+              <p class="chapter-num">Anexo</p>
+              <h3>Prototipo conceptual de NUMA</h3>
+              <p class="draft">Texto provisorio</p>
+              <p>Maquetas ilustrativas de la interfaz: el panel del docente, la carga de una actividad, la revisión y aprobación, la vista del alumno y el seguimiento del progreso. No corresponden a un producto desarrollado.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOBRE MÍ -->
+    <section class="section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div class="container about">
+        <div class="about-text">
+          <p class="chip chip-verde">Sobre mí</p>
+          <h2 id="sobre-mi-titulo">Natalia Cirillo</h2>
+          <p>NUMA nació de una idea que me acompañó desde el comienzo de este trabajo: que ningún chico se quede afuera de lo que pasa en su aula. Pienso en el alumno que recibe la misma hoja que sus compañeros y no puede leerla, en el que entiende todo cuando se lo muestran con imágenes, o en el que sabe la respuesta pero le cuesta escribirla.</p>
+        </div>
+        <dl class="about-data card card-tint">
+          <div><dt>Autora</dt><dd>Natalia Cirillo</dd></div>
+          <div><dt>Carrera</dt><dd>Ingeniería en Sistemas Informáticos (UAI)</dd></div>
+          <div><dt>Curso</dt><dd>4A-090-TN</dd></div>
+          <div><dt>Materia</dt><dd>Planificación Estratégica</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="closing" aria-labelledby="cierre-titulo">
+      <div class="deco deco-closing" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="container closing-inner">
+        <h2 id="cierre-titulo">Que ningún chico se quede afuera.</h2>
+        <img src="assets/logo_circular_con_bajada.png" alt="Logo de numa: distintas formas de aprender" width="180" height="180" loading="lazy">
+        <p class="closing-tag">Una misma actividad, distintas formas de aprender</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="brand brand-small"><img src="assets/logo_icono.png" alt="" width="28" height="24"><span class="wordmark">numa</span></p>
+      <p>Proyecto académico de Natalia Cirillo · Planificación Estratégica · Ingeniería en Sistemas Informáticos, UAI · 2026</p>
+    </div>
+  </footer>
+</body>
+</html>
