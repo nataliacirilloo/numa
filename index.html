@@ -34,7 +34,6 @@
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
       <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
-      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
       <symbol id="i-school" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2.3 8 2.3 11 0v-4.5M21.5 9.5v5"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -365,170 +364,11 @@
     <section class="section section-soft" id="informe" aria-labelledby="informe-titulo">
       <div class="container">
         <p class="chip chip-lila">Informe final</p>
-        <div class="informe-head">
-          <div>
-            <h2 id="informe-titulo">El informe, capítulo por capítulo</h2>
-            <p>Podés leerlo acá mismo, sin salir de la página, o descargarlo en PDF.</p>
-          </div>
-          <a class="btn btn-primary" id="informe-download" href="informe/NUMA_Informe_Final.pdf" download>
-            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-            <span id="informe-download-text">Descargar el informe (PDF)</span>
-          </a>
+        <h2 id="informe-titulo">El informe completo</h2>
+        <div class="pdf-viewer">
+          <iframe src="informe/NUMA_Informe_Final.pdf#navpanes=0&view=FitH" title="Informe final de NUMA (PDF)" loading="lazy"></iframe>
         </div>
-        <p class="notice" role="note">Versión provisoria: el texto completo de cada capítulo se suma con la entrega final.</p>
-
-        <div class="reader">
-          <div class="reader-tabs" role="tablist" aria-label="Capítulos del informe" aria-orientation="vertical">
-            <button role="tab" id="tab-c1" aria-controls="cap-1" aria-selected="true"><span class="n">1</span>Introducción</button>
-            <button role="tab" id="tab-c2" aria-controls="cap-2" aria-selected="false" tabindex="-1"><span class="n">2</span>E-Business y E-Commerce</button>
-            <button role="tab" id="tab-c3" aria-controls="cap-3" aria-selected="false" tabindex="-1"><span class="n">3</span>Idea de negocio</button>
-            <button role="tab" id="tab-c4" aria-controls="cap-4" aria-selected="false" tabindex="-1"><span class="n">4</span>Negocio</button>
-            <button role="tab" id="tab-c5" aria-controls="cap-5" aria-selected="false" tabindex="-1"><span class="n">5</span>Análisis de contexto</button>
-            <button role="tab" id="tab-c6" aria-controls="cap-6" aria-selected="false" tabindex="-1"><span class="n">6</span>Estructura de la industria</button>
-            <button role="tab" id="tab-c7" aria-controls="cap-7" aria-selected="false" tabindex="-1"><span class="n">7</span>Análisis FODA</button>
-            <button role="tab" id="tab-c8" aria-controls="cap-8" aria-selected="false" tabindex="-1"><span class="n">8</span>Posicionamiento competitivo</button>
-            <button role="tab" id="tab-c9" aria-controls="cap-9" aria-selected="false" tabindex="-1"><span class="n">9</span>Estructura organizacional</button>
-            <button role="tab" id="tab-c10" aria-controls="cap-10" aria-selected="false" tabindex="-1"><span class="n">10</span>Agenda estratégica</button>
-            <button role="tab" id="tab-c11" aria-controls="cap-11" aria-selected="false" tabindex="-1"><span class="n">11</span>Mediciones</button>
-            <button role="tab" id="tab-c12" aria-controls="cap-12" aria-selected="false" tabindex="-1"><span class="n">12</span>Experimentación</button>
-            <button role="tab" id="tab-c13" aria-controls="cap-13" aria-selected="false" tabindex="-1"><span class="n">13</span>Reflexión final</button>
-            <button role="tab" id="tab-bib" aria-controls="cap-bib" aria-selected="false" tabindex="-1"><span class="n">B</span>Bibliografía</button>
-            <button role="tab" id="tab-anexo" aria-controls="cap-anexo" aria-selected="false" tabindex="-1"><span class="n">A</span>Anexo</button>
-          </div>
-
-          <div class="reader-panels">
-            <article class="chapter" role="tabpanel" id="cap-1" aria-labelledby="tab-c1" tabindex="0">
-              <p class="chapter-num">Capítulo 1</p>
-              <h3>Introducción</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Presento NUMA y el mercado virtual en el que se ubica: un negocio que se entrega, se actualiza y se cobra por Internet. También repaso el impacto de las tecnologías de la información en la educación.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>1.1 Mercado virtual</li><li>1.2 Impacto de las TIC</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-2" aria-labelledby="tab-c2" tabindex="0">
-              <p class="chapter-num">Capítulo 2</p>
-              <h3>E-Business y E-Commerce</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Defino e-business y e-commerce, los modelos de ingresos y el software como servicio, y a partir de eso clasifico a NUMA como un modelo B2B2C.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>2.1 Tipos de negocio electrónico</li><li>2.2 Comercio electrónico directo e indirecto</li><li>2.3 Modelos de ingresos</li><li>2.4 Software como servicio (SaaS)</li><li>2.5 NUMA como modelo B2B2C</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-3" aria-labelledby="tab-c3" tabindex="0">
-              <p class="chapter-num">Capítulo 3</p>
-              <h3>Idea de negocio</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>La propuesta, sus ventajas competitivas, el mercado objetivo y los resultados de la investigación de mercado: la encuesta a 52 docentes y el relevamiento a 3 equipos directivos.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>3.1 Resumen ejecutivo</li><li>3.2 Descripción del negocio</li><li>3.3 Descripción de la idea</li><li>3.4 Ventajas competitivas</li><li>3.5 ¿Por qué la gente lo compraría?</li><li>3.6 Tipo de e-business</li><li>3.7 Mercado objetivo</li><li>3.8 Análisis de los usuarios y clientes</li><li>3.9 Investigación de mercado</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-4" aria-labelledby="tab-c4" tabindex="0">
-              <p class="chapter-num">Capítulo 4</p>
-              <h3>Negocio</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Misión, marco temporal, prioridades, segmentos, visión, cultura organizacional y estrategia comercial de NUMA.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>4.1 Misión del negocio</li><li>4.2 Evaluación de prioridades</li><li>4.3 Determinación de los segmentos</li><li>4.4 Desafíos a partir de los cambios de la misión</li><li>4.5 Visión del negocio</li><li>4.6 Cultura organizacional</li><li>4.7 Estrategia comercial</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-5" aria-labelledby="tab-c5" tabindex="0">
-              <p class="chapter-num">Capítulo 5</p>
-              <h3>Análisis de contexto</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>El macroentorno, con un análisis PESTEL (factores políticos y legales, económicos, socioculturales, tecnológicos y ambientales), y el microentorno de la industria.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>5.1 Análisis del macroentorno</li><li>5.2 Análisis del microentorno</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-6" aria-labelledby="tab-c6" tabindex="0">
-              <p class="chapter-num">Capítulo 6</p>
-              <h3>Estructura de la industria</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Las cinco fuerzas competitivas de Porter aplicadas a la industria de tecnología educativa en la que compite NUMA.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>6.1 Cruz de Porter</li><li>6.2 Intensidad de la rivalidad</li><li>6.3 Amenaza de nuevos competidores</li><li>6.4 Amenaza de productos sustitutos</li><li>6.5 Poder de negociación de los clientes</li><li>6.6 Poder de negociación de los proveedores</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-7" aria-labelledby="tab-c7" tabindex="0">
-              <p class="chapter-num">Capítulo 7</p>
-              <h3>Análisis FODA</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Fortalezas, oportunidades, debilidades y amenazas de NUMA, la matriz de estrategias que surge de cruzarlas y sus conclusiones.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>7.1 Cuadro FODA</li><li>7.2 Análisis del cuadro FODA</li><li>7.3 Matriz de estrategias FODA</li><li>7.4 Conclusiones del análisis FODA</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-8" aria-labelledby="tab-c8" tabindex="0">
-              <p class="chapter-num">Capítulo 8</p>
-              <h3>Posicionamiento competitivo</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>El lugar que NUMA quiere ocupar frente a las alternativas disponibles, con el Modelo Delta y un mapa de posicionamiento.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>8.1 Modelo Delta</li><li>8.2 Mapa de posicionamiento</li><li>8.3 Declaración de posicionamiento</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-9" aria-labelledby="tab-c9" tabindex="0">
-              <p class="chapter-num">Capítulo 9</p>
-              <h3>Estructura organizacional</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Cómo se organiza el equipo inicial: una estructura funcional y simple, y la matriz de responsabilidades.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>9.1 Estructura del organigrama</li><li>9.2 Matriz de responsabilidades</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-10" aria-labelledby="tab-c10" tabindex="0">
-              <p class="chapter-num">Capítulo 10</p>
-              <h3>Agenda estratégica del negocio</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Los roles involucrados y los nueve impulsos estratégicos, cada uno con responsables, indicadores y fechas.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>10.1 Organigrama</li><li>10.2 Roles involucrados</li><li>10.3 Agenda estratégica</li><li>10.4 Descripción de los impulsos</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-11" aria-labelledby="tab-c11" tabindex="0">
-              <p class="chapter-num">Capítulo 11</p>
-              <h3>Mediciones agregadas y detalladas</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Los indicadores para controlar cada impulso, definidos con criterios SMART y ordenados según el Cuadro de Mando Integral, y el tablero de control.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>11.1 Criterios para definir los indicadores</li><li>11.2 Mediciones agregadas</li><li>11.3 Mediciones detalladas</li><li>11.4 Tablero de control y revisión</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-12" aria-labelledby="tab-c12" tabindex="0">
-              <p class="chapter-num">Capítulo 12</p>
-              <h3>Experimentación y retroalimentación</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Cómo se va a validar el plan: el diseño del piloto, las hipótesis, los mecanismos de retroalimentación y las decisiones al cierre.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>12.1 Diseño del piloto</li><li>12.2 Hipótesis a validar</li><li>12.3 Mecanismos de retroalimentación</li><li>12.4 Brechas entre planificación y ejecución</li><li>12.5 Decisiones al cierre del piloto</li><li>12.6 Actualización del plan</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-13" aria-labelledby="tab-c13" tabindex="0">
-              <p class="chapter-num">Capítulo 13</p>
-              <h3>Reflexión final</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>La síntesis de los hallazgos, las limitaciones del trabajo y mi recomendación sobre cómo seguir.</p>
-              <p class="chapter-toc-title">En este capítulo</p>
-              <ul class="chapter-toc"><li>13.1 Síntesis de los principales hallazgos</li><li>13.2 Limitaciones del trabajo</li><li>13.3 Recomendación</li></ul>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-bib" aria-labelledby="tab-bib" tabindex="0">
-              <p class="chapter-num">Cierre</p>
-              <h3>Bibliografía</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Las fuentes citadas a lo largo del informe.</p>
-            </article>
-
-            <article class="chapter" role="tabpanel" id="cap-anexo" aria-labelledby="tab-anexo" tabindex="0">
-              <p class="chapter-num">Anexo</p>
-              <h3>Prototipo conceptual de NUMA</h3>
-              <p class="draft">Texto provisorio</p>
-              <p>Maquetas ilustrativas de la interfaz: el panel del docente, la carga de una actividad, la revisión y aprobación, la vista del alumno y el seguimiento del progreso. No corresponden a un producto desarrollado.</p>
-            </article>
-          </div>
-        </div>
+        <p class="pdf-fallback">Si el informe no se ve en tu dispositivo, <a href="informe/NUMA_Informe_Final.pdf" target="_blank" rel="noopener">abrilo en una pestaña nueva</a>.</p>
       </div>
     </section>
 
@@ -550,21 +390,14 @@
     </section>
 
     <!-- CIERRE -->
-    <section class="closing" aria-labelledby="cierre-titulo">
+    <section class="closing" aria-label="Cierre">
       <div class="deco deco-closing" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="container closing-inner">
-        <h2 id="cierre-titulo">Que ningún chico se quede afuera.</h2>
         <img src="assets/logo_circular_con_bajada.png" alt="Logo de numa: distintas formas de aprender" width="180" height="180" loading="lazy">
         <p class="closing-tag">Una misma actividad, distintas formas de aprender</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="brand brand-small"><img src="assets/logo_icono.png" alt="" width="28" height="24"><span class="wordmark">numa</span></p>
-      <p>Proyecto académico de Natalia Cirillo · Planificación Estratégica · Ingeniería en Sistemas Informáticos, UAI · 2026</p>
-    </div>
-  </footer>
 </body>
 </html>

@@ -9,9 +9,6 @@
    ========================================================= */
 const YOUTUBE_ID = "";
 
-/* Ruta del informe en PDF (el botón se activa solo cuando el archivo existe). */
-const INFORME_PDF = "informe/NUMA_Informe_Final.pdf";
-
 document.documentElement.classList.add("js");
 
 function parseYouTubeId(value) {
@@ -57,28 +54,6 @@ function setupDisabledLinks() {
   });
 }
 
-function setupInformeDownload() {
-  const btn = document.getElementById("informe-download");
-  const text = document.getElementById("informe-download-text");
-  if (!btn) return;
-
-  const disable = () => {
-    btn.classList.add("is-disabled");
-    btn.setAttribute("aria-disabled", "true");
-    btn.removeAttribute("download");
-    btn.setAttribute("href", "#informe");
-    text.textContent = "PDF disponible pronto";
-  };
-
-  if (location.protocol === "file:") { disable(); return; }
-  fetch(INFORME_PDF, { method: "HEAD", cache: "no-store" })
-    .then((r) => {
-      const type = r.headers.get("content-type") || "";
-      if (!r.ok || type.includes("text/html")) disable();
-    })
-    .catch(disable);
-}
-
 function setupNav() {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav-toggle");
@@ -119,47 +94,6 @@ function setupNav() {
   sections.forEach((s) => io.observe(s));
 }
 
-function setupTabs() {
-  const list = document.querySelector('.reader-tabs[role="tablist"]');
-  if (!list) return;
-  const tabs = [...list.querySelectorAll('[role="tab"]')];
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-
-  const select = (i, focus) => {
-    tabs.forEach((t, j) => {
-      const on = i === j;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
-    });
-    if (focus) {
-      tabs[i].focus();
-      tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
-  };
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(i, false));
-    tab.addEventListener("keydown", (e) => {
-      let next = null;
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (i + 1) % tabs.length;
-      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
-      else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = tabs.length - 1;
-      if (next !== null) { e.preventDefault(); select(next, true); }
-    });
-  });
-
-  const mq = window.matchMedia("(max-width: 920px)");
-  const setOrientation = () => list.setAttribute("aria-orientation", mq.matches ? "horizontal" : "vertical");
-  setOrientation();
-  mq.addEventListener("change", setOrientation);
-
-  select(0, false);
-}
-
 setupVideo();
 setupDisabledLinks();
-setupInformeDownload();
 setupNav();
-setupTabs();
